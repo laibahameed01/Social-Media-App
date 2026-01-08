@@ -4,6 +4,8 @@ import { Star } from 'lucide-react'
 import { SignIn } from '@clerk/clerk-react'
 
 const Login = () => {
+
+  
   return (
     <div className='min-h-screen flex flex-col md:flex-row'>
       {/* Background Image */}

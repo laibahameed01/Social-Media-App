@@ -10,6 +10,64 @@ import RecentMessages from '../components/RecentMessages'
 
 const Feed = () => {
 
+
+  const { getToken } = useAuth();
+  const { user } = useUser();
+
+  useEffect(() => {
+    const testApi = async () => {
+      const token = await getToken();
+
+      const res = await fetch("http://localhost:4000/api/user/data", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const data = await res.json();
+      console.log("API RESPONSE:", data);
+    };
+
+    if (user) testApi();
+  }, [user]);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   const [feeds, setfeeds] = useState([])
   const [loading, setLoading] = useState(true)
   // const {getToken} = useAuth()
