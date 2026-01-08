@@ -4,95 +4,35 @@ import Loading from '../components/Loading'
 import StoriesBar from '../components/StoriesBar'
 import PostCard from '../components/PostCard'
 import RecentMessages from '../components/RecentMessages'
-// import { useAuth } from '@clerk/clerk-react'
-// import api from '../api/axios'
-// import toast from 'react-hot-toast'
+import { useAuth } from '@clerk/clerk-react'
+import api from '../api/axios'
+import toast from 'react-hot-toast'
 
 const Feed = () => {
-
-
-  const { getToken } = useAuth();
-  const { user } = useUser();
-
-  useEffect(() => {
-    const testApi = async () => {
-      const token = await getToken();
-
-      const res = await fetch("http://localhost:4000/api/user/data", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const data = await res.json();
-      console.log("API RESPONSE:", data);
-    };
-
-    if (user) testApi();
-  }, [user]);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  
 
   const [feeds, setfeeds] = useState([])
   const [loading, setLoading] = useState(true)
-  // const {getToken} = useAuth()
+  const {getToken} = useAuth()
 
 
   const fetchFeeds = async () => {
+    try {
+      setLoading(true)
+      const {data} = await api.get('/api/post/feed', {headers: { Authorization: `Bearer ${await getToken()}` }})
 
-    setfeeds(dummyPostsData) 
+      if (data.success){
+        setFeeds(data.posts)
+      }else{
+        toast.error(data.message)
+      }
+    } catch (error) {
+      toast.error(error.message)
+    }
     setLoading(false)
+
+    
   }
-
-  //   try {
-  //     setLoading(true)
-  //     const {data} = await api.get('/api/post/feed', {headers: { Authorization: `Bearer ${await getToken()}` }})
-
-  //     if (data.success){
-  //       setFeeds(data.posts)
-  //     }else{
-  //       toast.error(data.message)
-  //     }
-  //   } catch (error) {
-  //     toast.error(error.message)
-  //   }
-  //   setLoading(false)
-  // }
 
   useEffect(()=>{
     fetchFeeds()
