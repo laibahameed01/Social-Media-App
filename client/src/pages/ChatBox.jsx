@@ -52,7 +52,7 @@ const ChatBox = () => {
   }
 
   useEffect(()=>{
-    fetchUserMessages()
+    fetchMessages()
 
     return ()=>{
       dispatch(resetMessages())

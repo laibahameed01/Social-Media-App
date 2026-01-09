@@ -11,7 +11,7 @@ import toast from 'react-hot-toast'
 const Feed = () => {
   
 
-  const [feeds, setfeeds] = useState([])
+  const [feeds, setFeeds] = useState([])
   const [loading, setLoading] = useState(true)
   const {getToken} = useAuth()
 

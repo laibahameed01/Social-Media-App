@@ -13,18 +13,12 @@ const Discover = () => {
 
   const dispatch = useDispatch()
   const [input, setInput] = useState('')
-  const [users, setUsers] = useState(dummyConnectionsData)
+  const [users, setUsers] = useState([])
   const [loading, setLoading] = useState(false)
   const { getToken } = useAuth()
 
   const handleSearch = async (e) => {
     if(e.key === 'Enter'){
-      setUsers([])
-      setLoading(true)
-      setTimeout(()=>{
-        setUsers(dummyConnectionsData)
-      setLoading(false)
-      }, 1000)
       try {
         setUsers([])
         setLoading(true)
