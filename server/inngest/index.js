@@ -169,6 +169,21 @@ const sendNotificationOfUnseenMessages = inngest.createFunction(
     }
 )
 
+//delete Post
+
+const removeSavedPost = inngest.createFunction(
+  { name: "Remove Saved Post" },
+  { event: "app/post.deleted" },
+
+  async ({ event }) => {
+    const { postId } = event.data;
+
+    await User.updateMany(
+      { savedPosts: postId },
+      { $pull: { savedPosts: postId } }
+    );
+  }
+)
 
 // Create an empty array where we'll export future Inngest functions
 export const functions = [
@@ -177,5 +192,6 @@ export const functions = [
     syncUserDeletion,
     sendNewConnectionRequestReminder,
     deleteStory,
-    sendNotificationOfUnseenMessages
+    sendNotificationOfUnseenMessages,
+    removeSavedPost
 ];

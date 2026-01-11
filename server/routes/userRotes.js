@@ -3,6 +3,7 @@ import { acceptConnectionRequest, getUserProfiles, discoverUsers, followUser, ge
 import { protect } from '../middlewares/auth.js';
 import { upload } from '../configs/multer.js';
 import { getUserRecentMessages } from '../controllers/messageController.js';
+import { toggleSavePost, getSavedPosts } from "../controllers/userController.js";
 
 const userRouter = express.Router();
 
@@ -16,5 +17,7 @@ userRouter.post('/accept', protect, acceptConnectionRequest)
 userRouter.get('/connections', protect, getUserConnections)
 userRouter.post('/profiles', getUserProfiles)
 userRouter.get('/recent-messages', protect, getUserRecentMessages)
+userRouter.post("/save-post", toggleSavePost);
+userRouter.get("/saved-posts", getSavedPosts);
 
 export default userRouter
